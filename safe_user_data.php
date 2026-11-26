@@ -4,6 +4,11 @@
         $connection = mysqli_connect($host, $user, $password, $database);
         mysqli_set_charset($connection, "utf8mb4");
 
+        date_default_timezone_set('Europe/Berlin');
+        $date = date("Y-m-d", time());
+        $time = date("H:i:s", time());
+        $city = "berlin";
+
         if (!isset($_COOKIE["uid"])) {
             $guessed_station_count = json_encode([$_SESSION["guessed_stations"][0] ??= "Hauptbahnhof" => 0], JSON_UNESCAPED_UNICODE);
 
